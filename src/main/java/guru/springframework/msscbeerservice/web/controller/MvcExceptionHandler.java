@@ -1,3 +1,9 @@
+/*
+ * Этот глобальный обработчик исключений (@ControllerAdvice) перехватывает ошибки валидации
+ * входящих данных (ConstraintViolationException) из всех REST-контроллеров и возвращает
+ * клиенту читаемый список сообщений об ошибках со статусом 400 Bad Request.
+ */
+
 package guru.springframework.msscbeerservice.web.controller;
 
 import org.springframework.http.HttpStatus;

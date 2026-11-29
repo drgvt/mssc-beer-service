@@ -1,8 +1,15 @@
+/*
+ * Этот декоратор расширяет автоматически сгенерированный MapStruct-маппер,
+ * добавляя в метод beerToBeerDtoWithInventory вызов BeerInventoryService для
+ * подтягивания актуального количества банок со склада в поле quantityOnHand,
+ * с чем сам по себе MapStruct справиться не умеет.
+ */
 package guru.springframework.msscbeerservice.web.mappers;
 
 import guru.sfg.brewery.model.BeerDto;
 import guru.springframework.msscbeerservice.domain.Beer;
 import guru.springframework.msscbeerservice.services.inventory.BeerInventoryService;
+import guru.springframework.msscbeerservice.web.mappers.BeerMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 
 /**
