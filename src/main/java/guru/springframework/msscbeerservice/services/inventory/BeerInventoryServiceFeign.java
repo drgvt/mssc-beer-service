@@ -1,3 +1,11 @@
+/*
+ * InventoryServiceFeignClient — это декларативный интерфейс (вы описываете только сигнатуру метода
+ * с аннотацией @GetMapping, а Spring Cloud OpenFeign сам генерирует реализацию и находит адрес
+ * сервиса по имени через Eureka), тогда как RestTemplate — это низкоуровневый императивный класс,
+ * в котором вам приходится вручную склеивать строку URL, указывать HTTP-метод, параметры и типы ответа
+ * в коде (restTemplate.exchange(...))
+ */
+
 package guru.springframework.msscbeerservice.services.inventory;
 
 import guru.springframework.msscbeerservice.services.inventory.model.BeerInventoryDto;
@@ -22,6 +30,11 @@ public class BeerInventoryServiceFeign implements BeerInventoryService {
 
     private final InventoryServiceFeignClient inventoryServiceFeignClient;
 
+    /*
+     * Этот метод запрашивает через Feign-клиент список всех партий указанного пива на складе
+     * (inventory-service), извлекает из каждого элемента количество банок (quantityOnHand)
+     * и возвращает их общую сумму.
+     */
     @Override
     public Integer getOnhandInventory(UUID beerId) {
         log.debug("Calling Inventory Service - BeerId: " + beerId);

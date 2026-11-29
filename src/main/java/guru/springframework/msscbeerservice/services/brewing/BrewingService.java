@@ -1,3 +1,8 @@
+/*
+ * Этот класс — фоновый контролёр запасов, который каждые 5 секунд проверяет остатки всех сортов пива на складе
+ * через BeerInventoryService, и если какого-то пива стало меньше или равно минимальному порогу (minOnHand),
+ * отправляет команду BrewBeerEvent на варку новой партии в очередь brewing-request.
+ */
 package guru.springframework.msscbeerservice.services.brewing;
 
 import guru.sfg.brewery.model.events.BrewBeerEvent;
@@ -37,6 +42,7 @@ public class BrewingService {
             log.debug("Inventory is: "  + invQOH);
 
             if(beer.getMinOnHand() >= invQOH){
+                // Конвертирует сущность пива в DTO, заворачивает в событие BrewBeerEvent и отправляет в очередь "brewing-request" на варку
                 jmsTemplate.convertAndSend(JmsConfig.BREWING_REQUEST_QUEUE, new BrewBeerEvent(beerMapper.beerToBeerDto(beer)));
             }
         });

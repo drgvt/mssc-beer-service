@@ -1,3 +1,10 @@
+/*
+ * Этот Feign-клиент обращается к резервному микросервису inventory-failover
+ * (находя его через Eureka по имени) по пути GET /inventory-failover, чтобы
+ * вернуть запасные данные об остатках в случае, если основной складской сервис
+ * inventory-service недоступен или упал.
+ */
+
 package guru.springframework.msscbeerservice.services.inventory;
 
 import guru.springframework.msscbeerservice.services.inventory.model.BeerInventoryDto;

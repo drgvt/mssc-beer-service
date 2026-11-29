@@ -21,14 +21,14 @@ import java.util.UUID;
  */
 @Profile("!local-discovery")
 @Slf4j
-@ConfigurationProperties(prefix = "sfg.brewery", ignoreUnknownFields = true)
+@ConfigurationProperties(prefix = "sfg.brewery", ignoreUnknownFields = true) // говорит, что значения нужно искать в application.properties
 @Component
 public class BeerInventoryServiceRestTemplateImpl implements BeerInventoryService {
 
     public static final String INVENTORY_PATH = "/api/v1/beer/{beerId}/inventory";
     private final RestTemplate restTemplate;
 
-    private String beerInventoryServiceHost;
+    private String beerInventoryServiceHost; // из application.properties: sfg.brewery.beer-inventory-service-host=http://localhost:8082
 
     public void setBeerInventoryServiceHost(String beerInventoryServiceHost) {
         this.beerInventoryServiceHost = beerInventoryServiceHost;
@@ -49,6 +49,13 @@ public class BeerInventoryServiceRestTemplateImpl implements BeerInventoryServic
 
         ResponseEntity<List<BeerInventoryDto>> responseEntity = restTemplate
                 .exchange(beerInventoryServiceHost + INVENTORY_PATH, HttpMethod.GET, null,
+                        /*
+                         * new ParameterizedTypeReference<List<BeerInventoryDto>>(){} нужен для обхода «стирания
+                         * типов» (Type Erasure) в Java, чтобы библиотека Jackson знала, что пришедший JSON-массив
+                         * нужно распарсить именно в список объектов BeerInventoryDto (а не в обычный List<LinkedHashMap>),
+                         *  а (Object) beerId передаёт значение идентификатора пива для подстановки вместо плейсхолдера
+                         * {beerId} в URL-адресе.
+                         */
                         new ParameterizedTypeReference<List<BeerInventoryDto>>(){}, (Object) beerId);
 
         //sum from inventory list
