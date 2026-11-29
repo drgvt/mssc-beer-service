@@ -3,6 +3,11 @@
  * (находя его через Eureka по имени) по пути GET /inventory-failover, чтобы
  * вернуть запасные данные об остатках в случае, если основной складской сервис
  * inventory-service недоступен или упал.
+ *
+ * "inventory-failover" — это имя отдельного микросервиса из курса (mssc-beer-inventory-failover),
+ * которое задано в его собственном файле application.properties через свойство
+ * spring.application.name=inventory-failover, по которому он регистрируется в реестре
+ * Eureka и становится виден для Feign-клиента
  */
 
 package guru.springframework.msscbeerservice.services.inventory;

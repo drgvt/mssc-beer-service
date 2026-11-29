@@ -1,3 +1,9 @@
+/*
+ * Этот класс проверяет валидность заказа (BeerOrderDto), перебирая все позиции
+ * (beerOrderLines) и сверяя каждый UPC-код с базой данных BeerRepository — если
+ * все сорта пива из заказа найдены (счётчик beersNotFound равен 0), метод
+ * возвращает true, иначе false.
+ */
 package guru.springframework.msscbeerservice.services.order;
 
 import guru.sfg.brewery.model.events.BeerOrderDto;

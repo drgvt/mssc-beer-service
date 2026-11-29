@@ -1,5 +1,15 @@
+/*
+ * Этот класс выступает аварийной заглушкой (Fallback), которая реализует основной
+ * интерфейс InventoryServiceFeignClient и автоматически вызывается OpenFeign при сбое
+ * или недоступности inventory-service, перенаправляя запрос через failoverFeignClient
+ * в резервный сервис inventory-failover (игнорируя beerId, так как резервный сервис
+ * просто возвращает фиксированный список со значением 999)
+ */
+
 package guru.springframework.msscbeerservice.services.inventory;
 
+import guru.springframework.msscbeerservice.services.inventory.InventoryFailoverFeignClient;
+import guru.springframework.msscbeerservice.services.inventory.InventoryServiceFeignClient;
 import guru.springframework.msscbeerservice.services.inventory.model.BeerInventoryDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

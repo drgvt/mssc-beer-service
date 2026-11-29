@@ -28,9 +28,9 @@ public class BeerServiceImpl implements BeerService {
 
     /*
      * Аннотация @Cacheable указывает Spring сохранять результат выполнения метода
-     * в кэше с именем "beerListCache" при условии showInventoryOnHand == false,
-     * чтобы при повторных вызовах с теми же аргументами сразу возвращать готовые
-     * данные из памяти без обращения к базе данных.
+     * в кэше с именем "beerListCache" при условии showInventoryOnHand == false
+     * (чтобы не отдавать устаревшее кол-во банок), чтобы при повторных вызовах с
+     * теми же аргументами сразу возвращать готовые данные из памяти без обращения к базе данных.
      */
     @Cacheable(cacheNames = "beerListCache", condition = "#showInventoryOnHand == false ")
     @Override
@@ -47,6 +47,11 @@ public class BeerServiceImpl implements BeerService {
         if (!StringUtils.isEmpty(beerName) && !StringUtils.isEmpty(beerStyle)) {
             //search both
             beerPage = beerRepository.findAllByBeerNameAndBeerStyle(beerName, beerStyle, pageRequest);
+            /*
+             * PageRequest передаёт в запрос к базе данных параметры пагинации — номер запрашиваемой
+             * страницы и количество карточек пива на одной странице (а также сортировку), чтобы не
+             * выгружать весь каталог из БД одним огромным списком.
+             */
         } else if (!StringUtils.isEmpty(beerName) && StringUtils.isEmpty(beerStyle)) {
             //search beer_service name
             beerPage = beerRepository.findAllByBeerName(beerName, pageRequest);
@@ -57,11 +62,16 @@ public class BeerServiceImpl implements BeerService {
             beerPage = beerRepository.findAll(pageRequest);
         }
 
+        /*
+         * Этот блок превращает список сущностей Beer со страницы БД в DTO с актуальными
+         * остатками со склада (beerToBeerDtoWithInventory) и упаковывает их вместе с
+         * метаданными пагинации в обёртку BeerPagedList.
+         */
         if (showInventoryOnHand){
             beerPagedList = new BeerPagedList(beerPage
                     .getContent()
                     .stream()
-                    .map(beerMapper::beerToBeerDtoWithInventory)
+                    .map(beerMapper::beerToBeerDtoWithInventory) // запрос в mssc-beer-inventory
                     .collect(Collectors.toList()),
                     /*
                      * Эти строки извлекают из результата запроса beerPage номер текущей
@@ -73,6 +83,11 @@ public class BeerServiceImpl implements BeerService {
                                     beerPage.getPageable().getPageSize()),
                     beerPage.getTotalElements());
         } else {
+            /*
+             * этот блок (beerMapper::beerToBeerDto) к стороннему сервису inventory-service не обращается —
+             * он просто преобразует локальные сущности пива в DTO, оставляя поле с остатками на складе
+             * (quantityOnHand) пустым (null)
+             */
             beerPagedList = new BeerPagedList(beerPage
                     .getContent()
                     .stream()

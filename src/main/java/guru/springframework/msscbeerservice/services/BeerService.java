@@ -1,3 +1,7 @@
+/*
+ * этот интерфейс описывает основные CRUD-операции (поиск, создание и обновление)
+ * для справочных карточек сортов пива в каталоге
+ */
 package guru.springframework.msscbeerservice.services;
 
 import guru.sfg.brewery.model.BeerDto;

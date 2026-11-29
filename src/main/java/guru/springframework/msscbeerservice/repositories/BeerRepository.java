@@ -1,3 +1,9 @@
+/*
+ * Тут хранятся только справочные карточки сортов пива (название, стиль, уникальный
+ * штрихкод UPC, цена, минимальный порог остатка minOnHand и размер одной варки quantityToBrew),
+ * а реальные партии и остатки банок на полках хранятся исключительно в базе данных inventory-service.
+ */
+
 package guru.springframework.msscbeerservice.repositories;
 
 import guru.sfg.brewery.model.BeerStyleEnum;
